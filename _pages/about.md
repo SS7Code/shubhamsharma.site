@@ -23,4 +23,6 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Hi there! I am an Engineer, who loves solving challenging problems.
+Hi there! I am an Engineer, who loves solving challenging problems. Most of my work has been in the area of Computational Fracture Mechanics. In simple words, I make use of advanced numerical methods and physics based modeling approaches to study how structures or materials fail. I am currently working for <a href='https://corporate.exxonmobil.com/'>ExxonMobil</a> in Bengaluru where I am working in the broad area of hydraulic fracture simulations. 
+
+Other than my professional life, I am trying to become a loving husband, a responsible son, an okayish brother and a helpful friend!
