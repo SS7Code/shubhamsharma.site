@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+format_files=()
+
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.css|*.cjs|*.html|*.js|*.jsx|*.json|*.json5|*.jsonc|*.liquid|*.less|*.md|*.mdx|*.mjs|*.scss|*.ts|*.tsx|*.yaml|*.yml)
+      format_files+=("$file")
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if ((${#format_files[@]} == 0)); then
+  exit 0
+fi
+
+if [[ ! -x node_modules/.bin/prettier ]]; then
+  printf 'Prettier is not installed; run npm ci before committing.\n' >&2
+  exit 1
+fi
+
+for file in "${format_files[@]}"; do
+  if ! git diff --quiet -- "$file"; then
+    printf 'Cannot auto-format %s: it has unstaged changes. Stage the complete file and retry.\n' "$file" >&2
+    exit 1
+  fi
+done
+
+printf 'Auto-formatting staged files with Prettier...\n'
+node_modules/.bin/prettier --write -- "${format_files[@]}"
+git add -- "${format_files[@]}"
